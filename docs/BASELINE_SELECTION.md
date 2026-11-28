@@ -2,26 +2,31 @@
 
 ## Decision status
 
-Status: **Candidate selected; exact source revision not pinned**
+Status: **Source revision pinned; cross-platform build validation pending**
 
-As of 2026-11-28, the Chrome Releases announcements identify the 158.0.8127.88 desktop Stable release for Linux on 2026-11-23. The same release announcement lists Windows and macOS builds as 158.0.8127.88/.89. A 159.0.8154.33/.34 early Stable announcement dated 2026-11-24 is specifically for Windows and macOS, while the November 24 Beta announcement lists 159 for Windows, macOS, and Linux.
+As of 2026-11-28, Google's Chrome Releases announcement identifies desktop Stable 158.0.8127.88 for Linux and 158.0.8127.88/.89 for Windows/macOS. The corresponding Chromium source tag resolves to the following exact source commit.
 
-For a cross-platform baseline, use **Chromium milestone 158 / branch family 8127 as the current candidate**, rather than mixing platform builds from different milestones.
+Pinned source:
+- Tag: `158.0.8127.88`
+- Commit: `0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e`
+- Tree: `2c650cb28aee97d93546ae6246b49baad9480427`
+- Chromium branch family: `refs/branch-heads/8127_36`
+- Source tag: https://chromium.googlesource.com/chromium/src/+/refs/tags/158.0.8127.88
+
+Use this exact source commit for both Windows and Linux baseline builds. Do not independently resolve a moving branch name on each platform.
 
 Official release references:
 - Chrome Releases, November 23, 2026 Stable Channel Update for Desktop: https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop.html
 - Chrome Releases, November 2026 archive: https://chromereleases.googleblog.com/2026/11/
 
-## What remains before pinning
+## What remains before baseline is build-verified
 
-The Chrome product version is not itself an exact Chromium source revision. Before treating the baseline as pinned:
+The source revision is now pinned, but the baseline is not yet build-verified:
 
-1. Resolve the corresponding Chromium branch-head commit and exact source revision.
-2. Confirm that the same source revision builds on both Windows and Linux.
-3. Record the source commit hash, branch/tag reference, DEPS state, and build arguments.
-4. Use that identical source revision for both platform baselines.
-
-Do not infer an exact Chromium commit hash from the Chrome version number.
+1. Check out the exact tag/commit above using Chromium's `fetch` / `gclient` workflow.
+2. Confirm that the same source revision builds on Windows and Ubuntu 26.04.1 LTS.
+3. Record the resolved DEPS dependencies, toolchain versions, GN arguments, and build outputs.
+4. Use identical source and GN configuration intent on both platforms, documenting unavoidable platform-specific arguments.
 
 ## Build documentation
 
@@ -52,4 +57,4 @@ Chromium Linux build requirements currently list x86-64, at least 8 GB RAM (more
 
 ## Open environment decision
 
-The Linux target distribution is selected. The exact Chromium source commit and Ubuntu 26.04.1 build compatibility remain unverified.
+The Linux target distribution is selected. Ubuntu 26.04.1 build compatibility remains unverified. The exact Chromium source commit is pinned above.
