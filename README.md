@@ -20,7 +20,7 @@ The long-term target is to use no more than 50% of the RAM used by a comparable 
 4. Track total process memory and avoid double-counting shared memory.
 5. Keep Oyamium-specific changes reviewable and separate from upstream Chromium changes.
 6. Validate Windows and Linux independently.
-7. Do not enable or trigger GitHub Actions by default; local/reproducible verification is preferred until explicitly decided otherwise.
+7. GitHub Actions is approved for this public repository. Prefer standard GitHub-hosted runners for lightweight CI and reproducible checks; validate resource limits before attempting full Chromium builds. Do not introduce paid larger runners or external infrastructure without a separate decision.
 
 ## Repository layout
 
