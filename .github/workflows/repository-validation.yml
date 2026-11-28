@@ -1,0 +1,42 @@
+name: Repository validation
+
+on:
+  push:
+    branches:
+      - feature/stage-00-baseline-research
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: repository-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-docs:
+    name: Validate repository baseline documents
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Check required files and pinned Chromium revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f README.md
+          test -f docs/ROADMAP.md
+          test -f docs/ARCHITECTURE.md
+          test -f docs/BENCHMARK.md
+          test -f docs/BASELINE_SELECTION.md
+          test -f docs/CI_STRATEGY.md
+          grep -Fq '158.0.8127.88' docs/ROADMAP.md
+          grep -Fq '0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e' docs/ROADMAP.md
+          grep -Fq '158.0.8127.88' docs/BASELINE_SELECTION.md
+          grep -Fq '0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e' docs/BASELINE_SELECTION.md
+          echo 'Repository documentation and Chromium pin checks passed.'
