@@ -11,7 +11,8 @@
 
 Status: **In progress**
 
-- [ ] Select and pin an upstream Chromium revision.
+- [x] Create the dedicated Stage 0 branch (`feature/stage-00-baseline-research`).
+- [ ] Select and pin an exact upstream Chromium source revision (Chrome 158 / milestone 8127 is the current candidate; see `docs/BASELINE_SELECTION.md`).
 - [ ] Record supported OS versions and build prerequisites.
 - [ ] Define reproducible benchmark hardware and software conditions.
 - [ ] Define cold-start, idle, 5-tab, 10-tab, 20-tab, mixed-site, and long-duration scenarios.
