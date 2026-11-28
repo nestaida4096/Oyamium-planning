@@ -21,6 +21,7 @@ Status: **In progress**
 - [ ] Record baseline results before making optimization changes.
 - [ ] Document known measurement limitations, including shared-memory accounting.
 - [x] Add a lightweight GitHub Actions repository-validation workflow and document CI constraints (`docs/CI_STRATEGY.md`).
+- [x] Verify the initial `Repository validation` workflow run: required-document and pinned-Chromium-revision checks passed.
 
 Exit criteria:
 - A reproducible baseline procedure exists for both platforms.
