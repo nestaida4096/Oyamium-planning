@@ -16,7 +16,8 @@ Status: **In progress**
 - [x] Select initial Linux target: Ubuntu 26.04.1 LTS (build compatibility still requires validation).
 - [ ] Record supported OS versions and build prerequisites.
 - [ ] Define reproducible benchmark hardware and software conditions.
-- [ ] Define cold-start, idle, 5-tab, 10-tab, 20-tab, mixed-site, and long-duration scenarios.
+- [x] Define scenario timing, settling periods, sampling intervals, repetitions, and tab-close reclamation observations in `docs/BENCHMARK.md`.
+- [ ] Finalize and version the exact benchmark fixtures, URLs, and interaction scripts for cold-start, idle, 5-tab, 10-tab, 20-tab, mixed-workload, and long-duration scenarios.
 - [ ] Implement or select process-tree memory collection for Windows and Linux.
 - [ ] Record baseline results before making optimization changes.
 - [ ] Document known measurement limitations, including shared-memory accounting.
