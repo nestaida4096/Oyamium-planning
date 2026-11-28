@@ -20,6 +20,7 @@ Status: **In progress**
 - [ ] Implement or select process-tree memory collection for Windows and Linux.
 - [ ] Record baseline results before making optimization changes.
 - [ ] Document known measurement limitations, including shared-memory accounting.
+- [x] Add a lightweight GitHub Actions repository-validation workflow and document CI constraints (`docs/CI_STRATEGY.md`).
 
 Exit criteria:
 - A reproducible baseline procedure exists for both platforms.
