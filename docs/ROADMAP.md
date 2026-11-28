@@ -94,4 +94,6 @@ Exit criteria:
 - Develop each stage or focused task on a dedicated branch.
 - Do not force-push shared branches.
 - Do not merge unverified performance changes.
-- Do not enable or trigger GitHub Actions without an explicit project decision.
+- GitHub Actions is approved for this public repository. Use standard GitHub-hosted runners for lightweight CI, source checks, and supported build/test jobs.
+- Do not assume standard runners can complete a full Chromium build; validate runner RAM, disk, execution-time, and artifact constraints before designing that workflow.
+- Do not use larger paid runners or introduce paid external infrastructure without a separate explicit decision.
