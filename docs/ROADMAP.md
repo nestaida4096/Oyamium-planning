@@ -12,7 +12,7 @@
 Status: **In progress**
 
 - [x] Create the dedicated Stage 0 branch (`feature/stage-00-baseline-research`).
-- [ ] Select and pin an exact upstream Chromium source revision (Chrome 158 / milestone 8127 is the current candidate; see `docs/BASELINE_SELECTION.md`).
+- [x] Select and pin an exact upstream Chromium source revision: tag `158.0.8127.88`, commit `0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e` (build compatibility still requires validation).
 - [x] Select initial Linux target: Ubuntu 26.04.1 LTS (build compatibility still requires validation).
 - [ ] Record supported OS versions and build prerequisites.
 - [ ] Define reproducible benchmark hardware and software conditions.
