@@ -1,0 +1,95 @@
+# Oyamium Roadmap
+
+## Project goals
+
+- Primary metric: total browser RAM usage.
+- Initial platforms: Windows 10/11 and Linux x64.
+- Preserve Chromium's UI, web compatibility, security model, and core browser capabilities.
+- Aspirational target: at most 50% of comparable Chromium RAM usage in explicitly defined scenarios. This target must be evaluated per scenario and is not guaranteed for every site or workload.
+
+## Stage 0 — Baseline research and measurement
+
+Status: **In progress**
+
+- [ ] Select and pin an upstream Chromium revision.
+- [ ] Record supported OS versions and build prerequisites.
+- [ ] Define reproducible benchmark hardware and software conditions.
+- [ ] Define cold-start, idle, 5-tab, 10-tab, 20-tab, mixed-site, and long-duration scenarios.
+- [ ] Implement or select process-tree memory collection for Windows and Linux.
+- [ ] Record baseline results before making optimization changes.
+- [ ] Document known measurement limitations, including shared-memory accounting.
+
+Exit criteria:
+- A reproducible baseline procedure exists for both platforms.
+- Baseline data can be collected and compared without changing Chromium behavior.
+
+## Stage 1 — Reproducible Chromium builds
+
+Status: **Not started**
+
+- [ ] Build the pinned upstream revision on Windows.
+- [ ] Build the same revision on Linux.
+- [ ] Verify startup, navigation, rendering, downloads, profiles, and developer tools.
+- [ ] Record build configuration and artifact provenance.
+
+Exit criteria:
+- Both platforms produce runnable, reproducible baseline builds.
+
+## Stage 2 — Memory profiling and bottleneck analysis
+
+Status: **Not started**
+
+- [ ] Profile Browser, Renderer, GPU, Network Service, and utility processes.
+- [ ] Analyze Blink, V8, Skia, image, and code caches.
+- [ ] Distinguish private memory, proportional/shared memory, and GPU memory.
+- [ ] Identify high-cost workloads and confirm findings with repeatable traces.
+
+Exit criteria:
+- Every proposed optimization is linked to measured evidence and an expected measurable effect.
+
+## Stage 3 — Targeted memory optimization
+
+Status: **Not started**
+
+- [ ] Evaluate cache budgets and eviction behavior.
+- [ ] Evaluate memory allocation and fragmentation.
+- [ ] Evaluate background-tab resource policies while preserving correct tab restoration.
+- [ ] Evaluate process lifecycle and reuse without weakening site isolation.
+- [ ] Evaluate duplicate data and avoidable copies across process boundaries.
+- [ ] Add regression tests for each accepted optimization.
+
+Exit criteria:
+- Each change has before/after measurements, compatibility tests, and security review.
+
+## Stage 4 — Cross-platform integration and regression testing
+
+Status: **Not started**
+
+- [ ] Run the complete benchmark suite on Windows and Linux.
+- [ ] Test stability, long sessions, tab restoration, and memory recovery.
+- [ ] Verify web compatibility and extension behavior.
+- [ ] Investigate platform-specific regressions.
+
+Exit criteria:
+- No unresolved critical compatibility, security, or stability regressions.
+
+## Stage 5 — Release preparation
+
+Status: **Not started**
+
+- [ ] Publish reproducible build instructions.
+- [ ] Document measured performance honestly, including workloads that do not meet the target.
+- [ ] Prepare packaging and update strategy.
+- [ ] Review licensing, notices, and Chromium branding requirements.
+- [ ] Define release support policy.
+
+Exit criteria:
+- Release artifacts and documentation are reproducible and the benchmark claims are supported by published results.
+
+## Branching and change policy
+
+- Keep `main` as the stable integration branch.
+- Develop each stage or focused task on a dedicated branch.
+- Do not force-push shared branches.
+- Do not merge unverified performance changes.
+- Do not enable or trigger GitHub Actions without an explicit project decision.
