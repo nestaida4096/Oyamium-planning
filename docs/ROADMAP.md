@@ -12,7 +12,7 @@
 Status: **In progress**
 
 - [x] Create the dedicated Stage 0 branch (`feature/stage-00-baseline-research`).
-- [x] Select and pin an exact upstream Chromium source revision: tag `158.0.8127.88`, commit `0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e` (build compatibility still requires validation).
+- [x] Select and pin an exact upstream Chromium source revision: tag `158.0.8127.88`, commit `0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e`; verify the same commit and its `chrome/VERSION` / `DEPS` files through the `chromium/chromium` GitHub mirror (full dependency checkout and builds remain unverified).
 - [x] Select initial Linux target: Ubuntu 26.04.1 LTS (build compatibility still requires validation).
 - [ ] Record supported OS versions and build prerequisites.
 - [ ] Define reproducible benchmark hardware and software conditions.
