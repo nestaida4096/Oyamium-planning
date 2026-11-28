@@ -29,6 +29,27 @@ Use the official Chromium build instructions as the source of truth; requirement
 - Windows: https://chromium.googlesource.com/chromium/src/+/main/docs/windows_build_instructions.md
 - Linux: https://chromium.googlesource.com/chromium/src/+/main/docs/linux/build_instructions.md
 
+## Linux build environment
+
+Initial Linux target: **Ubuntu 26.04.1 LTS (x86-64)**.
+
+Ubuntu 26.04.1 LTS was released on 2026-08-27. It is the current point release of the 26.04 LTS series and has standard support through May 2031.
+
+Official references:
+- Ubuntu release list: https://wiki.ubuntu.com/Releases
+- Ubuntu 26.04.1 LTS announcement: https://lists.ubuntu.com/archives/ubuntu-announce/2026-August/000326.html
+
+### Compatibility caveat
+
+The current Chromium Linux build instructions state that Chromium's build infrastructure runs Ubuntu 22.04. They do not establish that Ubuntu 26.04.1 is an officially validated build host. Therefore:
+
+- Ubuntu 26.04.1 is Oyamium's intended Linux development/test target.
+- Build compatibility must be demonstrated before claiming support.
+- If the toolchain or system-library changes in 26.04.1 block a reproducible build, investigate a pinned container/VM environment rather than silently changing the baseline OS.
+- Record the exact image, package versions, kernel, compiler/toolchain, and build arguments.
+
+Chromium Linux build requirements currently list x86-64, at least 8 GB RAM (more than 16 GB recommended), at least 100 GB free disk, Git, and Python 3.9+. Treat these as upstream minimum guidance, not a sufficient Oyamium hardware recommendation.
+
 ## Open environment decision
 
-The Linux distribution/version for the initial supported build has not yet been selected. Do not finalize Linux prerequisites or claim Linux build support until that environment is specified and tested.
+The Linux target distribution is selected. The exact Chromium source commit and Ubuntu 26.04.1 build compatibility remain unverified.
